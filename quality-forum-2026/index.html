@@ -666,7 +666,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
           <div class="nitem"><div class="nv" data-v="150">+١٥٠ ألف</div><div class="nl">خانة بيانات</div></div>
           <div class="nitem"><div class="nv" data-v="2000">+٢٬٠٠٠</div><div class="nl">معادلة</div></div>
           <div class="nitem"><div class="nv" data-v="100">+١٠٠</div><div class="nl">جدول يُحسب تلقائيًا</div></div>
-          <div class="nitem"><div class="nv">٣–٤ أسابيع ← فورًا</div><div class="nl">زمن إعداد التقرير</div></div>
+          <div class="nitem"><div class="nv" style="font-size:clamp(14px,4vw,17px);white-space:nowrap">٣–٤ أسابيع ← فورًا</div><div class="nl">زمن إعداد التقرير</div></div>
         </div>
         <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-08.jpg" alt="من عرض الممارسة"></figure>
         <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>لا تجمع مزيدًا من البيانات؛ ابنِ النظام مرةً واحدة ليتحدث في كل دورة، ووجّه الجهد المحرَّر إلى التحليل.</p></div>
@@ -829,6 +829,7 @@ footer b{color:var(--gold2);font-family:var(--fd);font-weight:600}
       if(p<1)requestAnimationFrame(step);else el.innerHTML=keep;
     }
     requestAnimationFrame(step);
+    setTimeout(function(){el.innerHTML=keep;},D+250);
   }
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
