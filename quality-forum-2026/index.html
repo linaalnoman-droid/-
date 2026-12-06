@@ -25,6 +25,8 @@ html,body{overflow-x:clip;max-width:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.95 var(--fb);-webkit-font-smoothing:antialiased}
 /* خط أرقام موحّد هندسي واضح */
 .shead .n,.stat .v,.nums .nv,.bn,.ax ol li b,#toc a b,#cover .yr{font-family:var(--fb)!important;font-weight:800!important}
+/* لا تباعد أحرف في العربية حتى لا تتقطع الكلمات */
+.kick,.badge,.k,.k2,.ek,#cover .badge{letter-spacing:0!important}
 img{max-width:100%;display:block}
 h1,h2,h3,h4{font-family:var(--fd);line-height:1.35;margin:0;text-wrap:balance}
 .wrap{max-width:1150px;margin-inline:auto;padding-inline:clamp(18px,4vw,40px);position:relative;z-index:2}
@@ -34,6 +36,13 @@ h1,h2,h3,h4{font-family:var(--fd);line-height:1.35;margin:0;text-wrap:balance}
 .texd::before{background-image:var(--latD);opacity:.06}
 .waves{position:absolute;inset-inline:0;width:100%;pointer-events:none;z-index:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+ #prog,#topbar,#cover .cue{display:none!important}
+ #cover{min-height:auto;padding:70px 0 90px}
+ .pr,.prB,.prC,.prD,.hc,.ax,.stat,.mark,.phframe,.pphoto,.lsn,.nums,.g,.mod{break-inside:avoid}
+ #word,#honor,#panel,#practices,#gallery,#closing{break-before:page}
+ .ent{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -174,9 +183,9 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
       <div class="stat rv d3"><div class="v" data-v="120">١٢٠</div><div class="l">دقيقة من الإتقان</div></div>
     </div>
     <div class="marks">
-      <div class="mark rv"><h4>إيقاع منضبط</h4><p>لكل ممارسة خمس دقائق معلنة على الشاشة — احترامًا للوقت ولجميع المقدّمين.</p></div>
+      <div class="mark rv"><h4>إيقاع منضبط</h4><p>لكل ممارسة ٥ دقائق.</p></div>
       <div class="mark rv d1"><h4>لغة واحدة</h4><p>كل ممارسة حكت القصة نفسها: المشكلة، فالحل، فالنتائج، فالدرس المستفاد.</p></div>
-      <div class="mark rv d2"><h4>فخرٌ مشترك</h4><p>الممارسات قدّمها أصحابها من الكليات والعمادات والإدارات — خبراتٌ من الداخل، للداخل.</p></div>
+      <div class="mark rv d2"><h4>فخرٌ مشترك</h4><p>الممارسات قدّمها أصحابها من الكليات والعمادات والإدارات.</p></div>
     </div>
   </div>
 </section>
@@ -502,6 +511,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="4">٤</div><div class="nl">مسارات رقمية مترابطة</div></div>
         <div class="nitem"><div class="nv" data-v="5">٥</div><div class="nl">دروس قابلة للتعميم</div></div>
       </div>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-01.jpg" alt="من عرض الممارسة"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>ابدأ بإعادة تصميم الممارسة قبل رقمنتها؛ فالتقنية تضاعف أثر النظام الجيد ولا تُصلح نظامًا مرتبكًا.</p></div>
     </article>
 
@@ -522,6 +532,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="2">٢</div><div class="nl">دفعتان ٢٠٢٥ و٢٠٢٦</div></div>
         <div class="nitem"><div class="nv" data-v="98"><s>٪</s>٩٨</div><div class="nl">أعلى نسبة انطباع إيجابي</div></div>
       </div>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-02.jpg" alt="من عرض الممارسة"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>لا تنتظر إعادة بناء المناهج لتبدأ التغيير؛ اعثر على نقاط الالتقاء الجاهزة بين البرامج وابدأ منها بخطوة صغيرة قابلة للقياس.</p></div>
     </article>
 
@@ -544,6 +555,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="100"><s>٪</s>١٠٠</div><div class="nl">ربط الخطط بالأهداف وبمؤشرات جودة</div></div>
         <div class="nitem"><div class="nv" data-v="97.9" data-dec="1"><s>٪</s>٩٧٫٩</div><div class="nl">مستودعات أدلة رقمية</div></div>
       </div>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-03.jpg" alt="من عرض الممارسة"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>وحّد دورة العمل قبل أن تطلب الامتثال؛ فالجهات تلتزم بمسارٍ واضح يمكّنها أكثر من التزامها بتعليمات متفرقة تُفتَّش عليها.</p></div>
     </article>
 
@@ -565,6 +577,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
           <div class="nitem"><div class="nv" data-v="157">١٥٧</div><div class="nl">مستندًا مؤرشفًا من التطبيق</div></div>
           <div class="nitem"><div class="nv" data-v="66">٦٦</div><div class="nl">جدولًا مقترحًا لحالات فعلية</div></div>
         </div>
+        <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-04.jpg" alt="من عرض الممارسة"></figure>
         <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>ابدأ من معاناةٍ محددة لمستخدم حقيقي وقِس ما وفّرته؛ فحلٌّ صغير دقيق يسبق نظامًا شاملًا مؤجلًا.</p></div>
       </div>
     </article>
@@ -588,7 +601,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="24">٢٤</div><div class="nl">عضو هيئة تدريس راجعوا البنك</div></div>
         <div class="nitem"><div class="nv" data-v="100"><s>٪</s>١٠٠</div><div class="nl">اجتياز الاختبار المحاكي</div></div>
       </div>
-      <figure class="pphoto rv" style="margin-top:26px"><img src="assets/stage-mayar.jpg" alt="عرض ممارسة معيار على مسرح الملتقى"></figure>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-05.jpg" alt="من عرض ممارسة معيار"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>اربط كل سؤال اختبار بمخرجه التعليمي؛ تتحول الدرجة من رقمٍ يُحفظ إلى قرارٍ يُتخذ في وقته.</p></div>
     </article>
 
@@ -610,6 +623,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="220">٢٢٠</div><div class="nl">فعالية</div></div>
         <div class="nitem"><div class="nv" data-v="97.5" data-dec="1"><s>٪</s>٩٧٫٥</div><div class="nl">رضا المستفيدين</div></div>
       </div>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-06.jpg" alt="من عرض الممارسة"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>الاستدامة تصنع الأثر: منظومةٌ واحدة تُدار بإخلاص ثلاث سنوات تتفوق على عشرات الفعاليات المتفرقة.</p></div>
     </article>
 
@@ -632,7 +646,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="24">٢٤</div><div class="nl">مبادرة بُنيت مع ملّاكها</div></div>
         <div class="nitem"><div class="nv" data-v="94.2" data-dec="1"><s>٪</s>٩٤٫٢</div><div class="nl">موافقة على المسودة</div></div>
       </div>
-      <figure class="pphoto rv" style="margin-top:26px"><img src="assets/qd-practice.jpg" alt="تقديم ممارسة عمادة الجودة والتطوير في الملتقى"></figure>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-07.jpg" alt="من عرض ممارسة من كل الزوايا"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>لا تفترض ما يمكن أن تعرفه بالسؤال؛ فما يُبنى مع الناس… يتبنّاه الناس.</p></div>
     </article>
 
@@ -654,6 +668,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
           <div class="nitem"><div class="nv" data-v="100">+١٠٠</div><div class="nl">جدول يُحسب تلقائيًا</div></div>
           <div class="nitem"><div class="nv">٣–٤ أسابيع ← فورًا</div><div class="nl">زمن إعداد التقرير</div></div>
         </div>
+        <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-08.jpg" alt="من عرض الممارسة"></figure>
         <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>لا تجمع مزيدًا من البيانات؛ ابنِ النظام مرةً واحدة ليتحدث في كل دورة، ووجّه الجهد المحرَّر إلى التحليل.</p></div>
       </div>
     </article>
@@ -677,6 +692,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="300">+٣٠٠</div><div class="nl">وثيقة خريج أُعدت في ٢٠٢٥</div></div>
         <div class="nitem"><div class="nv" data-v="4.7" data-dec="1">٤٫٧ <s>من ٥</s></div><div class="nl">رضا الطلبة في ٢٠٢٦</div></div>
       </div>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-09.jpg" alt="من عرض الممارسة"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>قاعدةٌ مشتركة واحدة ترى منها كل الجهات حالة الطالب نفسها… تختصر موسمًا مضغوطًا إلى تجربةٍ يراها الطالب سلسة.</p></div>
     </article>
 
@@ -699,6 +715,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="6">٦</div><div class="nl">مبادرات تعالج ١٦ خطرًا</div></div>
         <div class="nitem"><div class="nv">٣ دقائق</div><div class="nl">إخلاء ٣٩١ شخصًا بأمان</div></div>
       </div>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-10.jpg" alt="من عرض الممارسة"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>عالج النمط لا العَرَض؛ فمبادرة واحدة تستهدف سببًا جذريًا تُغلق ما تعجز عنه عشرون معالجةً متفرقة.</p></div>
     </article>
 
@@ -721,6 +738,7 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
         <div class="nitem"><div class="nv" data-v="98">٩٨</div><div class="nl">من ضوابط الجهات الخاصة</div></div>
         <div class="nitem"><div class="nv" data-v="8">٨</div><div class="nl">وحدات متكاملة في المنصة</div></div>
       </div>
+      <figure class="pphoto rv" style="margin-top:24px"><img src="assets/sl-11.jpg" alt="من عرض الممارسة"></figure>
       <div class="lsn rv"><span class="tag3">أهم درس مستفاد</span><p>يبدأ الامتثال الفعّال بمسؤولٍ محدد لكل متطلب وشاهدٍ قابل للمراجعة لحالته — فمنصة واحدة تُغني عن مئة مراسلة.</p></div>
     </article>
   </div>
@@ -743,6 +761,8 @@ html.anim .rv.d3{transition-delay:.36s}html.anim .rv.d4{transition-delay:.48s}
       <figure class="phframe rv" style="margin:0"><img src="assets/audience.jpg" alt="الحضور يتابعون إحدى الممارسات"></figure>
       <figure class="phframe rv d1" style="margin:0"><img src="assets/v-panel.jpg" alt="الجلسة الحوارية على المسرح"></figure>
       <figure class="phframe rv d2" style="margin:0"><img src="assets/v-practice.jpg" alt="تقديم إحدى الممارسات"></figure>
+      <figure class="phframe rv" style="margin:0"><img src="assets/stage-mayar.jpg" alt="عرض ممارسة معيار على المسرح"></figure>
+      <figure class="phframe rv d1" style="margin:0"><img src="assets/qd-practice.jpg" alt="تقديم ممارسة عمادة الجودة والتطوير"></figure>
     </div>
   </div>
 </section>
